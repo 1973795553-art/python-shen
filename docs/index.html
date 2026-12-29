@@ -307,14 +307,14 @@
   .author__links{display:flex;gap:10px;flex-wrap:wrap}
 
   /* ---------- 页脚 ---------- */
-  footer{border-top:1px solid var(--line-2);padding:52px 0 46px;margin-top:36px}
-  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+  footer{position:relative;border-top:1px solid var(--line-2);padding:52px 0 46px;margin-top:36px;overflow:hidden}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-right:170px}
   .foot h4{margin:0 0 14px;font-size:12.5px;color:var(--fg-3);letter-spacing:.12em;text-transform:uppercase}
   .foot ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
   .foot li a{color:var(--fg-2);font-size:13.5px}
   .foot li a:hover{color:var(--fg)}
   .foot__brand p{margin:12px 0 0;color:var(--fg-3);font-size:13px;max-width:280px}
-  .copyright{margin-top:38px;padding-top:22px;border-top:1px solid var(--line-2);color:var(--fg-3);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .copyright{margin-top:38px;padding-top:22px;border-top:1px solid var(--line-2);color:var(--fg-3);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-right:170px}
 
   /* ---------- 灯箱 ---------- */
   .lb{
@@ -325,68 +325,57 @@
   .lb.on{display:grid}
   .lb img{max-width:min(1440px,94vw);max-height:88vh;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.65)}
 
-  /* ---------- 右下角 AI 神摸鱼彩蛋 ---------- */
+  /* ---------- 页面右下角（页脚内）AI 神摸鱼彩蛋 ---------- */
   .corner-egg{
-    position:fixed;right:18px;bottom:14px;z-index:60;
+    position:absolute;right:24px;bottom:18px;z-index:5;
     display:flex;flex-direction:column;align-items:flex-end;gap:8px;
-    pointer-events:none;
   }
-  .corner-egg.is-hidden{display:none}
   .egg-bubble{
-    pointer-events:auto;
-    max-width:250px;padding:10px 14px;border-radius:16px 16px 4px 16px;
-    background:rgba(12,19,34,.92);
-    border:1px solid rgba(253,230,138,.4);
-    box-shadow:0 12px 30px rgba(0,0,0,.45);
-    color:#F8FAFC;font-size:12.5px;line-height:1.55;
-    backdrop-filter:blur(10px);
-    opacity:0;transform:translateY(8px) scale(.96);
+    max-width:240px;padding:9px 13px;border-radius:14px 14px 4px 14px;
+    background:rgba(12,19,34,.94);
+    border:1px solid rgba(253,230,138,.38);
+    box-shadow:0 10px 26px rgba(0,0,0,.45);
+    color:#F8FAFC;font-size:12px;line-height:1.55;
+    backdrop-filter:blur(8px);
+    opacity:0;transform:translateY(6px) scale(.96);
+    pointer-events:none;
     transition:opacity .25s var(--ease),transform .25s var(--ease);
   }
   .corner-egg.is-open .egg-bubble,
-  .corner-egg:hover .egg-bubble{opacity:1;transform:none}
+  .corner-egg:hover .egg-bubble{opacity:1;transform:none;pointer-events:auto}
   .egg-bubble b{color:var(--gold)}
   .egg-stage{
-    pointer-events:auto;
     position:relative;display:flex;flex-direction:column;align-items:center;
     cursor:pointer;user-select:none;
-    filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));
+    filter:drop-shadow(0 10px 20px rgba(0,0,0,.55));
   }
-  .egg-close{
-    position:absolute;top:-6px;right:-4px;z-index:3;
-    width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
-    background:rgba(12,19,34,.85);color:var(--fg-2);font-size:12px;line-height:1;
-    display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s,color .2s;
-  }
-  .corner-egg:hover .egg-close,
-  .corner-egg.is-open .egg-close{opacity:1}
-  .egg-close:hover{color:#fff;border-color:rgba(253,230,138,.5)}
   .egg-zzz{
-    position:absolute;top:-8px;left:4px;z-index:2;
+    position:absolute;top:-6px;left:2px;z-index:2;
     font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;
-    text-shadow:0 0 10px rgba(253,230,138,.5);
+    text-shadow:0 0 10px rgba(253,230,138,.55);
     animation:eggZzz 2.8s ease-in-out infinite;
   }
   @keyframes eggZzz{
     0%,100%{transform:translateY(0) rotate(-6deg);opacity:.55}
-    50%{transform:translateY(-6px) rotate(4deg);opacity:1}
+    50%{transform:translateY(-5px) rotate(4deg);opacity:1}
   }
   .egg-avatar{
-    width:108px;height:auto;display:block;
+    width:96px;height:auto;display:block;
     animation:eggBob 3.6s ease-in-out infinite;
     transition:transform .25s var(--ease);
   }
-  .egg-stage:hover .egg-avatar{transform:translateY(-4px) scale(1.04)}
+  .egg-stage:hover .egg-avatar{transform:translateY(-3px) scale(1.04)}
   @keyframes eggBob{
     0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-4px)}
+    50%{transform:translateY(-3px)}
   }
-  .egg-ledge{
-    margin-top:-6px;
-    padding:3px 12px;border-radius:999px;
-    background:linear-gradient(90deg,rgba(15,23,42,.92),rgba(30,58,138,.78));
-    border:1px solid rgba(56,189,248,.45);
-    box-shadow:0 6px 18px rgba(56,189,248,.22);
+  .egg-desk{
+    margin-top:-8px;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 12px;border-radius:999px;
+    background:linear-gradient(90deg,rgba(15,23,42,.95),rgba(30,58,138,.82));
+    border:1px solid rgba(56,189,248,.42);
+    box-shadow:0 6px 16px rgba(56,189,248,.18);
     font-size:10.5px;font-weight:700;color:#BAE6FD;letter-spacing:.04em;
   }
 
@@ -416,10 +405,11 @@
     .badges{grid-template-columns:1fr 1fr}
     .cards,.feat,.shots,.req{grid-template-columns:1fr}
     .shot--hero{grid-column:auto}
-    .foot{grid-template-columns:1fr 1fr}
+    .foot{grid-template-columns:1fr 1fr;padding-right:0}
+    .copyright{padding-right:0}
     .hero__cta .btn{width:100%}
     .author{flex-direction:column;align-items:flex-start}
-    .corner-egg{right:10px;bottom:10px}
+    .corner-egg{position:static;margin:24px auto 0;align-items:center}
     .egg-avatar{width:84px}
   }
 </style>
@@ -583,13 +573,13 @@
           <img src="assets/cover-main.webp" alt="Python神 主视觉封面" loading="lazy" />
           <figcaption><b>主视觉大封面</b> · 公元 2333 赛博霓虹时代广场与 1989.12 彩蛋</figcaption>
         </figure>
-        <figure class="shot rise" data-src="assets/shot-story.jpg">
-          <img src="assets/shot-story.jpg" alt="章节剧情对话界面" loading="lazy" />
-          <figcaption><b>全屏剧情对话</b> · 打字机文本、滚轮回看与角色立绘</figcaption>
+        <figure class="shot rise" data-src="assets/shot-story-v58.webp">
+          <img src="assets/shot-story-v58.webp" alt="章节剧情对话界面" loading="lazy" />
+          <figcaption><b>全屏剧情对话</b> · 沉浸式 GalGame 演绎、滚轮回看与角色立绘</figcaption>
         </figure>
-        <figure class="shot rise" data-src="assets/shot-code.jpg">
-          <img src="assets/shot-code.jpg" alt="本地代码判题界面" loading="lazy" />
-          <figcaption><b>本地真代码判题</b> · Monaco 编辑器与逐条用例实时反馈</figcaption>
+        <figure class="shot rise" data-src="assets/shot-code-v58.webp">
+          <img src="assets/shot-code-v58.webp" alt="本地代码判题界面" loading="lazy" />
+          <figcaption><b>本地真代码判题</b> · 小白挖空引导 / 实战编辑与实时用例反馈</figcaption>
         </figure>
         <figure class="shot rise" data-src="assets/shot-wasteland-lobby.webp">
           <img src="assets/shot-wasteland-lobby.webp" alt="废土安全屋与仓库界面" loading="lazy" />
@@ -686,23 +676,22 @@
       <span class="mono" id="footVer">v5.8.0</span>
     </div>
   </div>
+
+  <!-- 页面最右下角（关于区旁）静态摸鱼彩蛋 -->
+  <aside class="corner-egg" id="cornerEgg" aria-label="网页右下角彩蛋">
+    <div class="egg-bubble" id="eggBubble">
+      <b>？？？</b>：「Zzz……居然翻到网页最角落了，上面的蓝色下载按钮点了吗？」
+    </div>
+    <div class="egg-stage" id="eggTrigger" role="button" tabindex="0" title="点我戳一戳">
+      <span class="egg-zzz mono">Zzz</span>
+      <img class="egg-avatar" src="assets/easter-fuyao.webp" alt="角落摸鱼的神秘少女" width="96" height="94" />
+      <span class="egg-desk mono">☕ 摸鱼中</span>
+    </div>
+  </aside>
 </footer>
 
 <!-- 灯箱 -->
 <div class="lb" id="lb"><img id="lbImg" alt="" /></div>
-
-<!-- 右下角彩蛋：偷懒摸鱼的神秘金发少女 -->
-<aside class="corner-egg" id="cornerEgg" aria-label="网页角落彩蛋">
-  <div class="egg-bubble" id="eggBubble">
-    <b>？？？</b>：「Zzz……怎么还在往下翻呀，上面的蓝色下载按钮点了吗？」
-  </div>
-  <div class="egg-stage" id="eggTrigger" role="button" tabindex="0" title="点我戳一戳">
-    <button class="egg-close" id="eggClose" type="button" title="收起彩蛋" aria-label="收起彩蛋">×</button>
-    <span class="egg-zzz mono">Zzz</span>
-    <img class="egg-avatar" src="assets/easter-fuyao.webp" alt="角落摸鱼的神秘少女" width="108" height="108" />
-    <span class="egg-ledge mono">IDLE // 摸鱼中</span>
-  </div>
-</aside>
 
 <script>
 (function () {
@@ -808,23 +797,15 @@
   var eggWrap = document.getElementById('cornerEgg');
   var eggBubble = document.getElementById('eggBubble');
   var eggTrigger = document.getElementById('eggTrigger');
-  var eggClose = document.getElementById('eggClose');
 
   function pokeEgg() {
     eggIdx = (eggIdx + 1) % eggLines.length;
     eggBubble.innerHTML = '<b>？？？</b>：' + eggLines[eggIdx];
     eggWrap.classList.add('is-open');
   }
-  eggTrigger.addEventListener('click', function (e) {
-    if (e.target === eggClose) return;
-    pokeEgg();
-  });
+  eggTrigger.addEventListener('click', pokeEgg);
   eggTrigger.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokeEgg(); }
-  });
-  eggClose.addEventListener('click', function (e) {
-    e.stopPropagation();
-    eggWrap.classList.add('is-hidden');
   });
 })();
 </script>
