@@ -307,14 +307,14 @@
   .author__links{display:flex;gap:10px;flex-wrap:wrap}
 
   /* ---------- 页脚 ---------- */
-  footer{position:relative;border-top:1px solid var(--line-2);padding:52px 0 46px;margin-top:36px;overflow:hidden}
-  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-right:170px}
+  footer{position:relative;border-top:1px solid var(--line-2);padding:56px 0 48px;margin-top:36px;overflow:visible}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-right:236px}
   .foot h4{margin:0 0 14px;font-size:12.5px;color:var(--fg-3);letter-spacing:.12em;text-transform:uppercase}
   .foot ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
   .foot li a{color:var(--fg-2);font-size:13.5px}
   .foot li a:hover{color:var(--fg)}
   .foot__brand p{margin:12px 0 0;color:var(--fg-3);font-size:13px;max-width:280px}
-  .copyright{margin-top:38px;padding-top:22px;border-top:1px solid var(--line-2);color:var(--fg-3);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-right:170px}
+  .copyright{margin-top:38px;padding-top:22px;border-top:1px solid var(--line-2);color:var(--fg-3);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-right:236px}
 
   /* ---------- 灯箱 ---------- */
   .lb{
@@ -325,59 +325,76 @@
   .lb.on{display:grid}
   .lb img{max-width:min(1440px,94vw);max-height:88vh;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.65)}
 
-  /* ---------- 页面右下角（页脚内）AI 神摸鱼彩蛋 ---------- */
+  /* ---------- 页面右下角（页脚关于区旁）Q 版 AI 神坐椅彩蛋 ---------- */
   .corner-egg{
-    position:absolute;right:24px;bottom:18px;z-index:5;
-    display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+    position:absolute;right:20px;bottom:10px;z-index:12;
+    display:flex;flex-direction:column;align-items:flex-end;gap:6px;
   }
   .egg-bubble{
-    max-width:240px;padding:9px 13px;border-radius:14px 14px 4px 14px;
-    background:rgba(12,19,34,.94);
-    border:1px solid rgba(253,230,138,.38);
-    box-shadow:0 10px 26px rgba(0,0,0,.45);
-    color:#F8FAFC;font-size:12px;line-height:1.55;
-    backdrop-filter:blur(8px);
-    opacity:0;transform:translateY(6px) scale(.96);
+    max-width:280px;padding:10px 14px;border-radius:16px 16px 4px 16px;
+    background:rgba(11,18,32,.95);
+    border:1px solid rgba(253,230,138,.42);
+    box-shadow:0 12px 28px rgba(0,0,0,.5);
+    color:#F8FAFC;font-size:12.5px;line-height:1.58;
+    backdrop-filter:blur(10px);
+    opacity:0;transform:translateY(8px) scale(.96);
     pointer-events:none;
-    transition:opacity .25s var(--ease),transform .25s var(--ease);
+    transition:opacity .22s var(--ease),transform .22s var(--ease),border-color .22s;
   }
   .corner-egg.is-open .egg-bubble,
   .corner-egg:hover .egg-bubble{opacity:1;transform:none;pointer-events:auto}
+  .corner-egg.is-angry .egg-bubble{
+    border-color:rgba(248,113,113,.68);
+    box-shadow:0 12px 30px rgba(239,68,68,.24);
+  }
   .egg-bubble b{color:var(--gold)}
+  .corner-egg.is-angry .egg-bubble b{color:#FCA5A5}
   .egg-stage{
     position:relative;display:flex;flex-direction:column;align-items:center;
-    cursor:pointer;user-select:none;
-    filter:drop-shadow(0 10px 20px rgba(0,0,0,.55));
+    cursor:pointer;user-select:none;-webkit-user-select:none;
+    filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));
+    transition:transform .16s var(--ease);
   }
+  .egg-stage:active{transform:scale(.96)}
+  .egg-stage.is-poked{animation:eggPop .24s var(--ease)}
+  .egg-stage.is-shaken{animation:eggShake .28s ease-in-out}
+  @keyframes eggPop{0%{transform:scale(1)}45%{transform:scale(1.06) translateY(-4px)}100%{transform:scale(1)}}
+  @keyframes eggShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-1.5deg)}75%{transform:translateX(5px) rotate(1.5deg)}}
   .egg-zzz{
-    position:absolute;top:-6px;left:2px;z-index:2;
-    font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;
-    text-shadow:0 0 10px rgba(253,230,138,.55);
+    position:absolute;top:14px;left:34px;z-index:2;
+    font-size:12px;font-weight:800;color:var(--gold);letter-spacing:1px;
+    text-shadow:0 0 10px rgba(253,230,138,.6);
     animation:eggZzz 2.8s ease-in-out infinite;
+    transition:opacity .2s;
   }
+  .corner-egg.is-awake .egg-zzz{opacity:0}
   @keyframes eggZzz{
-    0%,100%{transform:translateY(0) rotate(-6deg);opacity:.55}
-    50%{transform:translateY(-5px) rotate(4deg);opacity:1}
+    0%,100%{transform:translateY(0) rotate(-6deg);opacity:.5}
+    50%{transform:translateY(-6px) rotate(4deg);opacity:1}
   }
   .egg-avatar{
-    width:96px;height:auto;display:block;
-    animation:eggBob 3.6s ease-in-out infinite;
-    transition:transform .25s var(--ease);
+    width:196px;height:auto;display:block;
+    pointer-events:none;
   }
-  .egg-stage:hover .egg-avatar{transform:translateY(-3px) scale(1.04)}
-  @keyframes eggBob{
-    0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-3px)}
+
+  /* ---------- 踢下线强制断开遮罩 ---------- */
+  .kick-mask{
+    position:fixed;inset:0;z-index:999;display:none;place-items:center;
+    background:rgba(5,8,15,.94);backdrop-filter:blur(12px);
+    padding:24px;text-align:center;
   }
-  .egg-desk{
-    margin-top:-8px;
-    display:inline-flex;align-items:center;gap:6px;
-    padding:4px 12px;border-radius:999px;
-    background:linear-gradient(90deg,rgba(15,23,42,.95),rgba(30,58,138,.82));
-    border:1px solid rgba(56,189,248,.42);
-    box-shadow:0 6px 16px rgba(56,189,248,.18);
-    font-size:10.5px;font-weight:700;color:#BAE6FD;letter-spacing:.04em;
+  .kick-mask.on{display:grid;animation:kickIn .2s ease-out}
+  @keyframes kickIn{from{opacity:0}to{opacity:1}}
+  .kick-box{
+    max-width:460px;padding:28px 30px;border-radius:20px;
+    background:rgba(20,12,18,.95);
+    border:1px solid rgba(248,113,113,.55);
+    box-shadow:0 24px 64px rgba(239,68,68,.28);
   }
+  .kick-box img{width:136px;margin:0 auto 12px}
+  .kick-box h3{margin:0 0 8px;color:#FCA5A5;font-size:19px}
+  .kick-box p{margin:0;color:#E2E8F0;font-size:14px;line-height:1.65}
+  .kick-code{margin-top:12px;font-size:12px;color:#F87171;opacity:.9}
 
   /* ---------- 入场 ---------- */
   .rise{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -395,7 +412,10 @@
     .cards,.feat{grid-template-columns:1fr 1fr}
     .shots{grid-template-columns:1fr 1fr}
     .shot--hero{grid-column:span 2}
-    .foot{grid-template-columns:1fr 1fr}
+    .foot{grid-template-columns:1fr 1fr;padding-right:0}
+    .copyright{padding-right:0}
+    .corner-egg{position:static;margin:24px auto 0;align-items:center}
+    .egg-avatar{width:172px}
     .nav__links{display:none}
   }
   @media (max-width:720px){
@@ -410,7 +430,7 @@
     .hero__cta .btn{width:100%}
     .author{flex-direction:column;align-items:flex-start}
     .corner-egg{position:static;margin:24px auto 0;align-items:center}
-    .egg-avatar{width:84px}
+    .egg-avatar{width:156px}
   }
 </style>
 </head>
@@ -677,21 +697,30 @@
     </div>
   </div>
 
-  <!-- 页面最右下角（关于区旁）静态摸鱼彩蛋 -->
+  <!-- 页面最右下角（关于区旁）Q 版坐椅摸鱼彩蛋 -->
   <aside class="corner-egg" id="cornerEgg" aria-label="网页右下角彩蛋">
     <div class="egg-bubble" id="eggBubble">
       <b>？？？</b>：「Zzz……居然翻到网页最角落了，上面的蓝色下载按钮点了吗？」
     </div>
-    <div class="egg-stage" id="eggTrigger" role="button" tabindex="0" title="点我戳一戳">
+    <div class="egg-stage" id="eggTrigger" role="button" tabindex="0" title="戳一戳角落摸鱼的她">
       <span class="egg-zzz mono">Zzz</span>
-      <img class="egg-avatar" src="assets/easter-fuyao.webp" alt="角落摸鱼的神秘少女" width="96" height="94" />
-      <span class="egg-desk mono">☕ 摸鱼中</span>
+      <img class="egg-avatar" id="eggImg" src="assets/egg-idle.webp" alt="角落露营椅摸鱼的Q版少女" width="196" height="213" />
     </div>
   </aside>
 </footer>
 
 <!-- 灯箱 -->
 <div class="lb" id="lb"><img id="lbImg" alt="" /></div>
+
+<!-- 连续狂戳超过 10 次后的强制踢下线遮罩 -->
+<div class="kick-mask" id="kickMask" role="alertdialog" aria-modal="true">
+  <div class="kick-box">
+    <img src="assets/egg-angry.webp" alt="炸毛生气" />
+    <h3>💢 已将你强制踢出网页</h3>
+    <p id="kickMsg">「好了！！你成功把我惹毛了！热可可洒了、冰淇淋化了、发卡也歪了——给我下线反思去吧！！」</p>
+    <div class="kick-code mono">CONNECTION TERMINATED · kick_user(reason="rapid_poke &gt; 10")</div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -784,25 +813,160 @@
   lb.addEventListener('click', closeLb);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
-  // 右下角摸鱼彩蛋互动
-  var eggLines = [
-    '「Zzz……怎么还在往下翻呀，上面的蓝色下载按钮点了吗？」',
-    '「别戳啦别戳啦，我只是路过这个网页角落摸个鱼～」',
-    '「print("Hello, World") 都忘啦？快下游戏去补课！」',
-    '「这个右下角视野真不错，坐着吃冰淇淋看你逛下载页刚刚好。」',
-    '「小声提示：游戏里选小白模式会有超贴心的语音级吐槽教学哦～」',
-    '「嘘——再戳我也不会剧透后面剧情的，自己去通关吧！」'
+  // 右下角 Q 版坐椅摸鱼彩蛋：4 态表情 + 海量台词 + 5s 恢复 + 0.8s 内连点 >10 次踢下线
+  var EGG_SPRITES = {
+    idle: 'assets/egg-idle.webp',
+    happy: 'assets/egg-happy.webp',
+    speechless: 'assets/egg-speechless.webp',
+    angry: 'assets/egg-angry.webp'
+  };
+  // 预加载全部表情，切换零闪烁
+  Object.keys(EGG_SPRITES).forEach(function (k) {
+    var im = new Image();
+    im.src = EGG_SPRITES[k];
+  });
+
+  var HAPPY_LINES = [
+    '「哎呀，居然被你翻到网页最右下角了！眼神不错嘛，奖励你一朵小红花～」',
+    '「嗯？刚抿一口热可可就被发现啦？要不要也分你一口旁边那杯冰淇淋？」',
+    '「哇哦，真有人能一路滚到底部来找我玩！上面的下载按钮点过了没有呀？」',
+    '「嘿嘿，躲在页脚露营灯旁边吹空调的感觉可太舒服了，嘘——别告诉作者我在摸鱼！」',
+    '「欢迎来到全站最隐蔽的 VIP 摸鱼角！这里不讲语法、不判报错，只管发呆。」',
+    '「哦？是来找我领隐藏兑换码的吗？……骗你的，哪有那种东西，快去写 print() 啦！」',
+    '「居然连这里都被你点到了，你平时玩游戏一定也是全地图翻箱倒柜的类型吧？」',
+    '「嘀——检测到野生好奇宝宝一只！手速挺轻巧嘛，再戳一下看看？」',
+    '「这杯冰淇淋再不吃就要化啦，先陪你聊两句，聊完记得去把第一季打通哦！」',
+    '「叮咚！解锁隐藏成就《连页脚都不放过的人》——虽然没有奖杯，但有我给你点赞！」',
+    '「刚刚还在盘算晚上吃寿喜烧自助还是冰淇淋双球，结果就被你戳醒啦～」',
+    '「这盏小提灯暖烘烘的对吧？专门挑的配色，跟整个深色网页配不配！」',
+    '「哼哼，能一眼发现角落里的我，说明你天生适合当找 Bug 的高手！」',
+    '「Hello, World! 诶，这句是不是比教程书里写的顺耳多啦？」'
   ];
-  var eggIdx = 0;
+
+  var SPEECHLESS_LINES = [
+    '「……喂，戳一下两下是打招呼，戳三四下可就是骚扰摸鱼少女了哦？」',
+    '「等一下，你该不会以为多戳几下就会掉出 SSR 隐藏武器吧？醒醒，这里是下载页！」',
+    '「热可可都被你戳出波纹了……你鼠标微动是免费送的吗？」',
+    '「……行吧行吧，我坐着不动给你戳，你开心就好。（叹气）」',
+    '「我这边刚闭上眼准备睡个五分钟回笼觉，结果屏幕外有个家伙一直哒哒哒……」',
+    '「你要是有戳我这股毅力，游戏里 63 道 Python 题早就全三星速通了吧！」',
+    '「喂喂，再戳下去露营椅的木头腿都要散架啦，这可是我好不容易搬过来的！」',
+    '「……（盯）……你是不是很闲？闲的话要不要去废土搜打撤里跟盾兵练练手？」',
+    '「抱歉，您呼叫的摸鱼神明正在吃冰淇淋，请勿连续拍打玻璃屏幕。」',
+    '「第三次警告预警中……我数到五你要是还不停手，我可要记小本本了哦。」',
+    '「额角汗滴都挂不住了……人类为什么对「戳屏幕角落的小人」这件事如此执着啊！」',
+    '「我看起来像是什么解压捏捏乐吗？……虽然脸颊确实软软的，但也不准戳！」',
+    '「提示：连续戳我并不会让安装包下载速度 +100%，但会让我血压 +100%。」',
+    '「……好家伙，你是打算在网页页脚刷出一段无限 while 循环吗？」'
+  ];
+
+  var ANGRY_LINES = [
+    '「💢 喂！！你没完了是吧！！热可可都要洒到我卫衣袖子上了！！」',
+    '「💢 够了啊！！我这件卫衣洗起来很麻烦的！再戳一下我真生气了！！」',
+    '「💢 鼓起脸颊警告！！别以为隔着一层显示器我就拿你没办法哦！！」',
+    '「💢 呜哇——冰淇淋勺子都被你震掉了！赔我一个双球香草冰淇淋！！」',
+    '「💢 警告！检测到异常高频点击！再狂点下去我要把你踢出这个页面了哦！！」',
+    '「💢 哒哒哒哒哒——你是在拿我的脑袋测试鼠标连点器吗？！停手！！」',
+    '「💢 哼！不理你了！哪怕你现在去把 21 章全通了我也不夸你了……才怪，但你先别戳了！」',
+    '「💢 气死我了！早知道就把防护罩开起来，让你每次点击都弹【无法破坏】！」',
+    '「💢 最后通牒！我的耐心进度条已经只剩 1% 了，真的会强制断开连接哦！！」',
+    '「💢 再连点！再连点我就直接把你请出网页，让你去面对空白页反思人生！！」',
+    '「💢 你是不是觉得我奶凶奶凶的很好欺负？！信不信我一秒钟切断你的页面会话！！」',
+    '「💢 呜——头发都被你戳乱了！四角星发卡都要歪掉了啦！！」',
+    '「💢 已经开始倒计时了哦……连续狂点超过十次，后果自负！！」',
+    '「💢 别逼我动用管理员权限把你踢下线啊！我数着你的连点间隔呢！！」'
+  ];
+
+  var lastPick = { happy: -1, speechless: -1, angry: -1 };
+  function pickLine(kind, pool) {
+    var idx = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && idx === lastPick[kind]) {
+      idx = (idx + 1) % pool.length;
+    }
+    lastPick[kind] = idx;
+    return pool[idx];
+  }
+
   var eggWrap = document.getElementById('cornerEgg');
   var eggBubble = document.getElementById('eggBubble');
   var eggTrigger = document.getElementById('eggTrigger');
+  var eggImg = document.getElementById('eggImg');
+  var kickMask = document.getElementById('kickMask');
+
+  var pokeCount = 0;
+  var rapidCount = 0;
+  var lastClickAt = 0;
+  var idleTimer = null;
+  var kicked = false;
+
+  function resetToIdle() {
+    if (kicked) return;
+    pokeCount = 0;
+    rapidCount = 0;
+    eggImg.src = EGG_SPRITES.idle;
+    eggWrap.classList.remove('is-awake', 'is-angry', 'is-open');
+    eggBubble.innerHTML = '<b>？？？</b>：「Zzz……终于安静啦，继续喝热可可摸鱼～」';
+  }
+
+  function triggerKickOut() {
+    kicked = true;
+    clearTimeout(idleTimer);
+    eggImg.src = EGG_SPRITES.angry;
+    eggWrap.classList.add('is-awake', 'is-angry', 'is-open');
+    kickMask.classList.add('on');
+    setTimeout(function () {
+      try { window.open('', '_self'); window.close(); } catch (e) {}
+      try { window.location.replace('about:blank'); } catch (e) {
+        document.body.innerHTML = '';
+      }
+    }, 1400);
+  }
+
+  function playAnim(cls) {
+    eggTrigger.classList.remove('is-poked', 'is-shaken');
+    void eggTrigger.offsetWidth;
+    eggTrigger.classList.add(cls);
+  }
 
   function pokeEgg() {
-    eggIdx = (eggIdx + 1) % eggLines.length;
-    eggBubble.innerHTML = '<b>？？？</b>：' + eggLines[eggIdx];
-    eggWrap.classList.add('is-open');
+    if (kicked) return;
+    var now = Date.now();
+    if (lastClickAt && (now - lastClickAt) <= 800) {
+      rapidCount += 1;
+    } else {
+      rapidCount = 1;
+    }
+    lastClickAt = now;
+
+    if (rapidCount > 10) {
+      triggerKickOut();
+      return;
+    }
+
+    pokeCount += 1;
+    eggWrap.classList.add('is-awake', 'is-open');
+
+    if (pokeCount <= 2) {
+      eggWrap.classList.remove('is-angry');
+      eggImg.src = EGG_SPRITES.happy;
+      eggBubble.innerHTML = '<b>？？？</b>：' + pickLine('happy', HAPPY_LINES);
+      playAnim('is-poked');
+    } else if (pokeCount <= 4) {
+      eggWrap.classList.remove('is-angry');
+      eggImg.src = EGG_SPRITES.speechless;
+      eggBubble.innerHTML = '<b>？？？</b>：' + pickLine('speechless', SPEECHLESS_LINES);
+      playAnim('is-poked');
+    } else {
+      eggWrap.classList.add('is-angry');
+      eggImg.src = EGG_SPRITES.angry;
+      eggBubble.innerHTML = '<b>？？？</b>：' + pickLine('angry', ANGRY_LINES);
+      playAnim('is-shaken');
+    }
+
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(resetToIdle, 5000);
   }
+
   eggTrigger.addEventListener('click', pokeEgg);
   eggTrigger.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokeEgg(); }
