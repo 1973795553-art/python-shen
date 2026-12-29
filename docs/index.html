@@ -700,7 +700,7 @@
   <!-- 页面最右下角（关于区旁）Q 版坐椅摸鱼彩蛋 -->
   <aside class="corner-egg" id="cornerEgg" aria-label="网页右下角彩蛋">
     <div class="egg-bubble" id="eggBubble">
-      <b>？？？</b>：「Zzz……居然翻到网页最角落了，上面的蓝色下载按钮点了吗？」
+      「Zzz……居然翻到网页最角落了，上面的蓝色下载按钮点了吗？」
     </div>
     <div class="egg-stage" id="eggTrigger" role="button" tabindex="0" title="戳一戳角落摸鱼的她">
       <span class="egg-zzz mono">Zzz</span>
@@ -905,7 +905,7 @@
     rapidCount = 0;
     eggImg.src = EGG_SPRITES.idle;
     eggWrap.classList.remove('is-awake', 'is-angry', 'is-open');
-    eggBubble.innerHTML = '<b>？？？</b>：「Zzz……终于安静啦，继续喝热可可摸鱼～」';
+    eggBubble.textContent = '「Zzz……终于安静啦，继续喝热可可摸鱼～」';
   }
 
   function triggerKickOut() {
@@ -949,17 +949,17 @@
     if (pokeCount <= 2) {
       eggWrap.classList.remove('is-angry');
       eggImg.src = EGG_SPRITES.happy;
-      eggBubble.innerHTML = '<b>？？？</b>：' + pickLine('happy', HAPPY_LINES);
+      eggBubble.textContent = pickLine('happy', HAPPY_LINES);
       playAnim('is-poked');
     } else if (pokeCount <= 4) {
       eggWrap.classList.remove('is-angry');
       eggImg.src = EGG_SPRITES.speechless;
-      eggBubble.innerHTML = '<b>？？？</b>：' + pickLine('speechless', SPEECHLESS_LINES);
+      eggBubble.textContent = pickLine('speechless', SPEECHLESS_LINES);
       playAnim('is-poked');
     } else {
       eggWrap.classList.add('is-angry');
       eggImg.src = EGG_SPRITES.angry;
-      eggBubble.innerHTML = '<b>？？？</b>：' + pickLine('angry', ANGRY_LINES);
+      eggBubble.textContent = pickLine('angry', ANGRY_LINES);
       playAnim('is-shaken');
     }
 
