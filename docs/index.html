@@ -3,34 +3,36 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Python神 · 全世界连 print() 都不会了</title>
-<meta name="description" content="一款把 Python 基础做成剧情的桌面游戏：21 章主线、63 道离线判题、内置解释器。装完就能玩，不用联网。" />
-<meta name="theme-color" content="#0B0F12" />
+<title>Python神 v5.8.0 · 公元 2333 年，全世界连 print() 都不会了</title>
+<meta name="description" content="公元 2333 年赛博世界观 Python 互动 GalGame + 2D 代码废土搜打撤：21 章主线、63 道离线真代码判题、内置 Python 解释器。下载即玩，无需联网。" />
+<meta name="theme-color" content="#070B12" />
 <meta property="og:title" content="Python神 · 全世界连 print() 都不会了" />
-<meta property="og:description" content="你，是最后一个还懂 Python 的人。21 章主线、63 道离线判题。" />
-<meta property="og:image" content="assets/hero.webp" />
+<meta property="og:description" content="你，是最后一个还懂 Python 的人。21 章赛博爽文主线 + 63 道离线判题 + 2D 代码废土搜打撤。" />
+<meta property="og:image" content="assets/cover-main.webp" />
 <link rel="icon" href="assets/logo.png" />
 <style>
   :root{
-    --ink:#0B0F12;
-    --ink-2:#0F141A;
-    --ink-3:#151B23;
-    --line:rgba(255,255,255,.09);
-    --line-2:rgba(255,255,255,.06);
-    --fg:#F2F5F7;
-    --fg-2:#A8B3BE;
-    --fg-3:#6B7683;
+    --ink:#070B12;
+    --ink-2:#0C1220;
+    --ink-3:#121B2E;
+    --line:rgba(148,187,255,.14);
+    --line-2:rgba(148,187,255,.08);
+    --fg:#F1F5FB;
+    --fg-2:#A3B3C9;
+    --fg-3:#6B7C96;
     --blue:#4C8DFF;
-    --blue-2:#2F7BFF;
-    --glass:rgba(20,26,34,.55);
-    --r-lg:28px;
-    --r-md:20px;
-    --r-sm:14px;
+    --blue-2:#2563EB;
+    --cyan:#38BDF8;
+    --gold:#FDE68A;
+    --glass:rgba(13,20,35,.66);
+    --r-lg:26px;
+    --r-md:18px;
+    --r-sm:12px;
     --max:1180px;
     --ease:cubic-bezier(.22,.61,.36,1);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scrollbar-color:#2a333d #0b0f12;scrollbar-width:thin}
+  html{scroll-behavior:smooth;scrollbar-color:#26354d #070b12;scrollbar-width:thin}
   body{
     margin:0;
     background:var(--ink);
@@ -43,14 +45,21 @@
   }
   body::before{
     content:"";
-    position:fixed;
-    inset:0;
-    z-index:0;
-    pointer-events:none;
+    position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(900px 520px at 18% -8%, rgba(76,141,255,.18), transparent 62%),
-      radial-gradient(760px 460px at 88% 4%, rgba(47,123,255,.12), transparent 60%),
-      radial-gradient(900px 700px at 50% 108%, rgba(76,141,255,.08), transparent 62%);
+      radial-gradient(960px 540px at 14% -6%, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(840px 500px at 88% 6%, rgba(76,141,255,.15), transparent 58%),
+      radial-gradient(920px 640px at 50% 108%, rgba(37,99,235,.10), transparent 64%);
+  }
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(148,187,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,187,255,.03) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(80% 70% at 50% 25%, #000 10%, transparent 80%);
+    -webkit-mask-image:radial-gradient(80% 70% at 50% 25%, #000 10%, transparent 80%);
   }
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
@@ -64,15 +73,19 @@
     border-bottom:1px solid transparent;
   }
   .nav.is-stuck{
-    background:rgba(11,15,18,.72);
-    backdrop-filter:blur(14px) saturate(1.2);
-    -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    background:rgba(7,11,18,.78);
+    backdrop-filter:blur(16px) saturate(1.25);
+    -webkit-backdrop-filter:blur(16px) saturate(1.25);
     border-bottom-color:var(--line-2);
   }
-  .nav__in{display:flex;align-items:center;gap:28px;height:68px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.2px}
-  .brand img{width:32px;height:32px;border-radius:9px;box-shadow:0 4px 12px rgba(76,141,255,.25)}
-  .nav__links{display:flex;gap:26px;margin-left:8px}
+  .nav__in{display:flex;align-items:center;gap:26px;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:.3px}
+  .brand img{width:32px;height:32px;border-radius:9px;box-shadow:0 4px 16px rgba(56,189,248,.3)}
+  .brand__tag{
+    font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+    background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:#93E0FF;
+  }
+  .nav__links{display:flex;gap:24px;margin-left:8px}
   .nav__links a{color:var(--fg-2);font-size:14px;transition:color .2s}
   .nav__links a:hover{color:var(--fg)}
   .nav__spacer{flex:1}
@@ -85,105 +98,128 @@
   }
   .btn:active{transform:scale(.97)}
   .btn--primary{
-    background:linear-gradient(180deg,#5A97FF,#2F7BFF);
+    background:linear-gradient(135deg,#38BDF8 0%,#3B82F6 55%,#2563EB 100%);
     color:#fff;
-    box-shadow:0 8px 24px rgba(47,123,255,.35),inset 0 1px 0 rgba(255,255,255,.28);
+    box-shadow:0 10px 28px rgba(37,99,235,.42),inset 0 1px 0 rgba(255,255,255,.32);
   }
-  .btn--primary:hover{box-shadow:0 10px 30px rgba(47,123,255,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn--primary:hover{
+    transform:translateY(-1px);
+    box-shadow:0 14px 34px rgba(56,189,248,.48),inset 0 1px 0 rgba(255,255,255,.4);
+  }
   .btn--ghost{
-    background:rgba(255,255,255,.05);
+    background:rgba(255,255,255,.045);
     border-color:var(--line);
     color:var(--fg);
-    backdrop-filter:blur(2px);
+    backdrop-filter:blur(6px);
   }
-  .btn--ghost:hover{background:rgba(255,255,255,.09)}
+  .btn--ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(148,187,255,.28)}
   .btn--sm{height:38px;padding:0 16px;font-size:13px}
 
   /* ---------- Hero ---------- */
-  .hero{position:relative;padding:78px 0 40px;overflow:hidden}
+  .hero{position:relative;padding:82px 0 46px;overflow:hidden}
   .hero__bg{
     position:absolute;inset:0;z-index:0;
-    background-image:url(assets/hero.webp);
-    background-size:cover;background-position:center 26%;
-    opacity:.16;
-    filter:blur(1px) saturate(1.05);
-    mask-image:radial-gradient(88% 74% at 50% 24%,#000 4%,rgba(0,0,0,.55) 46%,transparent 74%);
-    -webkit-mask-image:radial-gradient(88% 74% at 50% 24%,#000 4%,rgba(0,0,0,.55) 46%,transparent 74%);
+    background-image:url(assets/cover-main.webp);
+    background-size:cover;background-position:center 22%;
+    opacity:.22;
+    filter:saturate(1.12);
+    mask-image:radial-gradient(88% 76% at 50% 24%,#000 10%,rgba(0,0,0,.55) 50%,transparent 78%);
+    -webkit-mask-image:radial-gradient(88% 76% at 50% 24%,#000 10%,rgba(0,0,0,.55) 50%,transparent 78%);
   }
   .hero__in{position:relative;z-index:1;text-align:center}
   .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    height:32px;padding:0 14px;border-radius:999px;
-    background:rgba(76,141,255,.12);
-    border:1px solid rgba(76,141,255,.28);
-    color:#A9C6FF;font-size:13px;font-weight:600;
+    display:inline-flex;align-items:center;gap:9px;
+    height:34px;padding:0 16px;border-radius:999px;
+    background:rgba(56,189,248,.11);
+    border:1px solid rgba(56,189,248,.32);
+    color:#BAE6FD;font-size:13px;font-weight:600;
+    backdrop-filter:blur(8px);
   }
-  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);font-style:normal}
+  .eyebrow i{
+    width:7px;height:7px;border-radius:50%;background:var(--cyan);
+    box-shadow:0 0 12px var(--cyan);font-style:normal;
+    animation:pulseDot 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
   h1{
     margin:26px 0 0;
-    font-size:clamp(34px,5.2vw,66px);
-    line-height:1.12;letter-spacing:-.02em;font-weight:800;
-    background:linear-gradient(180deg,#FFFFFF 30%,#9DB4CC 100%);
+    font-size:clamp(34px,5.4vw,66px);
+    line-height:1.12;letter-spacing:-.025em;font-weight:850;
+    background:linear-gradient(180deg,#FFFFFF 25%,#93C5FD 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .hero__sub{margin:16px auto 0;max-width:640px;color:var(--fg-2);font-size:clamp(15px,1.6vw,18px)}
+  .hero__sub{
+    margin:18px auto 0;max-width:690px;
+    color:var(--fg-2);font-size:clamp(15px,1.55vw,18px);
+  }
   .hero__cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
   .hero__cta .btn{height:52px;padding:0 28px;font-size:15px}
-  .hero__meta{margin-top:16px;color:var(--fg-3);font-size:13px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .hero__meta span{display:inline-flex;align-items:center;gap:6px}
+  .hero__meta{
+    margin-top:16px;color:var(--fg-3);font-size:13px;
+    display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center;
+  }
+  .hero__meta b{color:var(--fg-2);font-weight:600}
 
-  .platforms{display:flex;gap:12px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+  .platforms{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
   .plat{
     display:flex;align-items:center;gap:10px;
-    height:52px;padding:0 18px;border-radius:var(--r-sm);
+    height:50px;padding:0 18px;border-radius:var(--r-sm);
     background:var(--glass);border:1px solid var(--line);
-    backdrop-filter:blur(2px);
+    backdrop-filter:blur(8px);
     font-size:13.5px;color:var(--fg-2);
   }
   .plat b{color:var(--fg);font-weight:600}
-  .plat svg{width:18px;height:18px;fill:var(--blue)}
+  .plat svg{width:18px;height:18px;fill:var(--cyan)}
 
   /* ---------- 徽标行 ---------- */
-  .badges{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+  .badges{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
   .badge{
-    padding:18px 16px;border-radius:var(--r-md);
-    background:rgba(255,255,255,.03);
+    padding:18px 14px;border-radius:var(--r-md);
+    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
     border:1px solid var(--line-2);
     text-align:center;
+    transition:border-color .25s,transform .25s var(--ease);
   }
+  .badge:hover{border-color:rgba(56,189,248,.32);transform:translateY(-2px)}
   .badge b{display:block;font-size:15px;color:var(--fg)}
   .badge span{display:block;margin-top:4px;font-size:12.5px;color:var(--fg-3)}
 
   /* ---------- 区块通用 ---------- */
-  section{padding:64px 0}
-  .sec-head{max-width:660px;margin-bottom:36px}
-  .sec-head h2{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.01em}
+  section{padding:68px 0}
+  .sec-head{max-width:680px;margin-bottom:36px}
+  .sec-head h2{margin:6px 0 0;font-size:clamp(24px,3.1vw,36px);line-height:1.24;letter-spacing:-.015em}
   .sec-head p{margin:12px 0 0;color:var(--fg-2);font-size:15px}
-  .kicker{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--cyan);font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  }
 
-  /* ---------- 三卡 ---------- */
+  /* ---------- 三大核心卡片 ---------- */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .card{
     position:relative;
     padding:28px 26px 26px;
     border-radius:var(--r-lg);
-    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+    background:linear-gradient(180deg,rgba(20,30,50,.68),rgba(11,17,30,.72));
     border:1px solid var(--line);
-    backdrop-filter:blur(2px) saturate(1.1);
-    -webkit-backdrop-filter:blur(2px) saturate(1.1);
-    box-shadow:0 4px 8px rgba(0,0,0,.2);
+    backdrop-filter:blur(8px);
+    box-shadow:0 10px 30px rgba(0,0,0,.28);
     overflow:hidden;
     transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
   }
   .card::after{
-    content:"";position:absolute;top:0;right:0;width:60%;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.5));
-    opacity:.6;
+    content:"";position:absolute;top:0;right:0;width:65%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(147,197,253,.65));
+    opacity:.7;
   }
-  .card:hover{transform:translateY(-4px);border-color:rgba(76,141,255,.35);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(56,189,248,.42);
+    box-shadow:0 18px 42px rgba(0,0,0,.42);
+  }
   .card__ico{
     width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
-    background:rgba(76,141,255,.14);border:1px solid rgba(76,141,255,.3);
+    background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.3);
     font-size:22px;margin-bottom:18px;
   }
   .card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
@@ -192,46 +228,52 @@
   .card li{position:relative;padding-left:20px;color:var(--fg-2);font-size:13.5px}
   .card li::before{
     content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;
-    background:var(--blue);opacity:.85;
+    background:var(--cyan);box-shadow:0 0 8px rgba(56,189,248,.6);
   }
-  .card__more{display:inline-block;margin-top:18px;color:var(--blue);font-size:13.5px;font-weight:600}
+  .card__more{display:inline-block;margin-top:18px;color:var(--cyan);font-size:13.5px;font-weight:600}
   .card__more:hover{text-decoration:underline}
 
-  /* ---------- 功能网格 ---------- */
+  /* ---------- 细节网格 ---------- */
   .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .feat__item{
     padding:22px;border-radius:var(--r-md);
-    background:rgba(255,255,255,.028);
+    background:rgba(15,23,40,.58);
     border:1px solid var(--line-2);
-    transition:background .3s,border-color .3s;
+    transition:background .3s,border-color .3s,transform .3s var(--ease);
   }
-  .feat__item:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
-  .feat__item b{display:block;font-size:15px;margin-bottom:6px}
+  .feat__item:hover{background:rgba(20,31,54,.76);border-color:rgba(56,189,248,.28);transform:translateY(-2px)}
+  .feat__item b{display:block;font-size:15px;margin-bottom:6px;color:#EAF2FF}
   .feat__item span{color:var(--fg-2);font-size:13.5px;line-height:1.65}
 
-  /* ---------- 截图 ---------- */
-  .shots{display:grid;grid-template-columns:1.9fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:16px}
-  .shot:first-child{grid-row:span 2}
+  /* ---------- 最新截图画廊 ---------- */
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .shot--hero{grid-column:span 2}
   .shot{
-    position:relative;border-radius:var(--r-md);overflow:hidden;
+    position:relative;margin:0;border-radius:var(--r-md);overflow:hidden;
     border:1px solid var(--line);cursor:zoom-in;
     background:var(--ink-2);
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
-    transition:transform .35s var(--ease),border-color .3s;
+    box-shadow:0 12px 32px rgba(0,0,0,.38);
+    transition:transform .35s var(--ease),border-color .3s,box-shadow .35s;
   }
-  .shot:hover{transform:translateY(-3px);border-color:rgba(76,141,255,.4)}
-  .shot img{width:100%;aspect-ratio:1985/1269;object-fit:cover}
+  .shot:hover{
+    transform:translateY(-4px);
+    border-color:rgba(56,189,248,.48);
+    box-shadow:0 20px 44px rgba(0,0,0,.52);
+  }
+  .shot img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover}
+  .shot--hero img{aspect-ratio:16/9}
   .shot figcaption{
     position:absolute;left:0;right:0;bottom:0;
-    padding:26px 16px 12px;font-size:12.5px;color:#cfd8e3;
-    background:linear-gradient(180deg,transparent,rgba(6,9,12,.9));
+    padding:30px 16px 12px;font-size:12.5px;color:#DBE8F8;
+    background:linear-gradient(180deg,transparent,rgba(5,9,16,.92));
   }
+  .shot figcaption b{color:#fff;font-weight:700}
 
-  /* ---------- 要求 ---------- */
+  /* ---------- 运行环境 & 安装 ---------- */
   .req{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .panel{
     padding:28px;border-radius:var(--r-lg);
-    background:rgba(255,255,255,.03);
+    background:rgba(13,20,35,.64);
     border:1px solid var(--line-2);
   }
   .panel h3{margin:0 0 16px;font-size:17px}
@@ -245,8 +287,8 @@
   .steps li::before{
     content:counter(s);position:absolute;left:0;top:0;
     width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(76,141,255,.16);border:1px solid rgba(76,141,255,.4);
-    color:#B9D0FF;font-size:13px;font-weight:700;
+    background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.42);
+    color:#BAE6FD;font-size:13px;font-weight:700;
   }
   .steps b{display:block;font-size:14px;margin-bottom:2px}
   .steps span{color:var(--fg-2);font-size:13.5px}
@@ -254,9 +296,9 @@
   /* ---------- 作者 ---------- */
   .author{
     display:flex;align-items:center;gap:24px;flex-wrap:wrap;
-    padding:32px;border-radius:var(--r-lg);
-    background:linear-gradient(120deg,rgba(76,141,255,.12),rgba(255,255,255,.03) 40%);
-    border:1px solid rgba(76,141,255,.24);
+    padding:30px 32px;border-radius:var(--r-lg);
+    background:linear-gradient(125deg,rgba(56,189,248,.12),rgba(13,20,35,.72) 48%);
+    border:1px solid rgba(56,189,248,.26);
   }
   .author__ico{width:64px;height:64px;border-radius:18px;overflow:hidden;border:1px solid var(--line);flex:none}
   .author__txt{flex:1;min-width:220px}
@@ -265,23 +307,88 @@
   .author__links{display:flex;gap:10px;flex-wrap:wrap}
 
   /* ---------- 页脚 ---------- */
-  footer{border-top:1px solid var(--line-2);padding:52px 0 40px;margin-top:40px}
+  footer{border-top:1px solid var(--line-2);padding:52px 0 46px;margin-top:36px}
   .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-  .foot h4{margin:0 0 14px;font-size:13px;color:var(--fg-3);letter-spacing:.1em;text-transform:uppercase}
+  .foot h4{margin:0 0 14px;font-size:12.5px;color:var(--fg-3);letter-spacing:.12em;text-transform:uppercase}
   .foot ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
   .foot li a{color:var(--fg-2);font-size:13.5px}
   .foot li a:hover{color:var(--fg)}
   .foot__brand p{margin:12px 0 0;color:var(--fg-3);font-size:13px;max-width:280px}
-  .copyright{margin-top:40px;padding-top:24px;border-top:1px solid var(--line-2);color:var(--fg-3);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .copyright{margin-top:38px;padding-top:22px;border-top:1px solid var(--line-2);color:var(--fg-3);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   /* ---------- 灯箱 ---------- */
   .lb{
     position:fixed;inset:0;z-index:90;display:none;place-items:center;
-    background:rgba(6,9,12,.86);backdrop-filter:blur(8px);
-    padding:40px;cursor:zoom-out;
+    background:rgba(4,7,13,.88);backdrop-filter:blur(10px);
+    padding:36px;cursor:zoom-out;
   }
   .lb.on{display:grid}
-  .lb img{max-width:min(1400px,94vw);max-height:88vh;border-radius:12px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb img{max-width:min(1440px,94vw);max-height:88vh;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.65)}
+
+  /* ---------- 右下角 AI 神摸鱼彩蛋 ---------- */
+  .corner-egg{
+    position:fixed;right:18px;bottom:14px;z-index:60;
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+    pointer-events:none;
+  }
+  .corner-egg.is-hidden{display:none}
+  .egg-bubble{
+    pointer-events:auto;
+    max-width:250px;padding:10px 14px;border-radius:16px 16px 4px 16px;
+    background:rgba(12,19,34,.92);
+    border:1px solid rgba(253,230,138,.4);
+    box-shadow:0 12px 30px rgba(0,0,0,.45);
+    color:#F8FAFC;font-size:12.5px;line-height:1.55;
+    backdrop-filter:blur(10px);
+    opacity:0;transform:translateY(8px) scale(.96);
+    transition:opacity .25s var(--ease),transform .25s var(--ease);
+  }
+  .corner-egg.is-open .egg-bubble,
+  .corner-egg:hover .egg-bubble{opacity:1;transform:none}
+  .egg-bubble b{color:var(--gold)}
+  .egg-stage{
+    pointer-events:auto;
+    position:relative;display:flex;flex-direction:column;align-items:center;
+    cursor:pointer;user-select:none;
+    filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));
+  }
+  .egg-close{
+    position:absolute;top:-6px;right:-4px;z-index:3;
+    width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+    background:rgba(12,19,34,.85);color:var(--fg-2);font-size:12px;line-height:1;
+    display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s,color .2s;
+  }
+  .corner-egg:hover .egg-close,
+  .corner-egg.is-open .egg-close{opacity:1}
+  .egg-close:hover{color:#fff;border-color:rgba(253,230,138,.5)}
+  .egg-zzz{
+    position:absolute;top:-8px;left:4px;z-index:2;
+    font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;
+    text-shadow:0 0 10px rgba(253,230,138,.5);
+    animation:eggZzz 2.8s ease-in-out infinite;
+  }
+  @keyframes eggZzz{
+    0%,100%{transform:translateY(0) rotate(-6deg);opacity:.55}
+    50%{transform:translateY(-6px) rotate(4deg);opacity:1}
+  }
+  .egg-avatar{
+    width:108px;height:auto;display:block;
+    animation:eggBob 3.6s ease-in-out infinite;
+    transition:transform .25s var(--ease);
+  }
+  .egg-stage:hover .egg-avatar{transform:translateY(-4px) scale(1.04)}
+  @keyframes eggBob{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-4px)}
+  }
+  .egg-ledge{
+    margin-top:-6px;
+    padding:3px 12px;border-radius:999px;
+    background:linear-gradient(90deg,rgba(15,23,42,.92),rgba(30,58,138,.78));
+    border:1px solid rgba(56,189,248,.45);
+    box-shadow:0 6px 18px rgba(56,189,248,.22);
+    font-size:10.5px;font-weight:700;color:#BAE6FD;letter-spacing:.04em;
+  }
 
   /* ---------- 入场 ---------- */
   .rise{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -290,16 +397,15 @@
   @media (prefers-reduced-motion:reduce){
     .rise{opacity:1;transform:none;transition:none}
     html{scroll-behavior:auto}
-    .card:hover,.shot:hover{transform:none}
+    .card:hover,.shot:hover,.egg-avatar,.egg-zzz{animation:none;transform:none}
   }
 
   /* ---------- 响应式 ---------- */
   @media (max-width:1100px){
     .badges{grid-template-columns:repeat(3,1fr)}
-    .cards{grid-template-columns:1fr 1fr}
-    .feat{grid-template-columns:1fr 1fr}
-    .shots{grid-template-columns:1fr 1fr;grid-template-rows:auto}
-    .shot:first-child{grid-row:auto}
+    .cards,.feat{grid-template-columns:1fr 1fr}
+    .shots{grid-template-columns:1fr 1fr}
+    .shot--hero{grid-column:span 2}
     .foot{grid-template-columns:1fr 1fr}
     .nav__links{display:none}
   }
@@ -309,10 +415,12 @@
     .hero{padding:52px 0 24px}
     .badges{grid-template-columns:1fr 1fr}
     .cards,.feat,.shots,.req{grid-template-columns:1fr}
+    .shot--hero{grid-column:auto}
     .foot{grid-template-columns:1fr 1fr}
-    .plt-grid{grid-template-columns:1fr}
     .hero__cta .btn{width:100%}
     .author{flex-direction:column;align-items:flex-start}
+    .corner-egg{right:10px;bottom:10px}
+    .egg-avatar{width:84px}
   }
 </style>
 </head>
@@ -323,16 +431,17 @@
     <a class="brand" href="#top">
       <img src="assets/logo.png" alt="Python神" width="32" height="32" />
       Python神
+      <span class="brand__tag mono" id="navVer">v5.8.0</span>
     </a>
     <nav class="nav__links">
       <a href="#download">下载</a>
-      <a href="#features">特色</a>
-      <a href="#shots">截图</a>
-      <a href="#about">关于</a>
+      <a href="#features">核心玩法</a>
+      <a href="#shots">最新截图</a>
+      <a href="#about">关于作者</a>
     </nav>
     <div class="nav__spacer"></div>
-    <a class="btn btn--ghost btn--sm" id="repoBtn" href="https://github.com/1973795553-art/python-shen" target="_blank" rel="noopener">GitHub 仓库</a>
-    <a class="btn btn--primary btn--sm" id="navDownload" href="#download">下载</a>
+    <a class="btn btn--ghost btn--sm" href="https://github.com/1973795553-art/python-shen" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn--primary btn--sm" id="navDownload" href="#download">免费下载</a>
   </div>
 </header>
 
@@ -342,24 +451,24 @@
   <section class="hero">
     <div class="hero__bg" aria-hidden="true"></div>
     <div class="wrap hero__in">
-      <div class="eyebrow"><i></i><span id="verTag">Windows 桌面版</span></div>
+      <div class="eyebrow"><i></i><span id="verTag">Windows 桌面版 · v5.8.0</span></div>
       <h1>全世界连 print()<br />都不会了</h1>
-      <p class="hero__sub">你，是最后一个还懂 Python 的人。<br />21 章主线、63 道离线判题，从 print 一路走到类型注解。</p>
+      <p class="hero__sub">公元 2333 年，你是最后一个还懂 Python 的人。<br />21 章赛博爽文主线 + 63 道离线真代码判题 + 2D 代码废土搜打撤，内置解释器，下载即玩。</p>
 
       <div class="hero__cta" id="download">
         <a class="btn btn--primary" id="dlBtn" href="https://github.com/1973795553-art/python-shen/releases/latest" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v11.2l4.1-4.1 1.4 1.4L12 17 6.5 11.5l1.4-1.4L12 14.2V3h0zM5 19h14v2H5z"/></svg>
-          下载 Windows 版
+          <span>下载 Windows 版 v5.8.0</span>
         </a>
-        <a class="btn btn--ghost" href="https://github.com/1973795553-art/python-shen" target="_blank" rel="noopener">在 GitHub 查看源码</a>
+        <a class="btn btn--ghost" href="https://github.com/1973795553-art/python-shen/releases" target="_blank" rel="noopener">查看便携版 &amp; 历史版本</a>
       </div>
 
       <div class="hero__meta">
-        <span id="metaVer">当前版本 —</span>
+        <span id="metaVer">当前版本 <b>v5.8.0</b></span>
         <span>·</span>
-        <span id="metaSize">安装包大小 —</span>
+        <span id="metaSize">安装包约 <b>175 MB</b></span>
         <span>·</span>
-        <span>Windows 10 / 11 · x64</span>
+        <span>Windows 10 / 11 · x64 · 免费离线</span>
       </div>
 
       <div class="platforms">
@@ -369,11 +478,11 @@
         </div>
         <div class="plat">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2a8 8 0 018 8h-8V4zm-2 0v8H4a8 8 0 018-8zM4 14h8v8a8 8 0 01-8-8zm10 8v-8h8a8 8 0 01-8 8z"/></svg>
-          <b>离线可玩</b> 判题全在本地
+          <b>全离线运行</b> 判题与存档全在本地
         </div>
         <div class="plat">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4zm0 2.2L6 7.1V12c0 3.8 2.4 7.1 6 7.9 3.6-.8 6-4.1 6-7.9V7.1l-6-2.9z"/></svg>
-          <b>免安装配置</b> 双击就能开始
+          <b>内置 Python</b> 双击安装即刻开敲
         </div>
       </div>
     </div>
@@ -382,110 +491,119 @@
   <!-- 徽标 -->
   <div class="wrap">
     <div class="badges rise">
-      <div class="badge"><b>21 章主线</b><span>63 道判题</span></div>
-      <div class="badge"><b>三档难度</b><span>简单 / 中等 / 困难</span></div>
-      <div class="badge"><b>内置解释器</b><span>本地沙盒运行</span></div>
-      <div class="badge"><b>自动存档</b><span>断电也不丢进度</span></div>
-      <div class="badge"><b>一键更新</b><span>下载即装，不用手动</span></div>
+      <div class="badge"><b>21 章主线</b><span>63 道本地真判题</span></div>
+      <div class="badge"><b>三档难度</b><span>小白 / 上手 / 老手</span></div>
+      <div class="badge"><b>废土搜打撤</b><span>2D 俯视角潜行战斗</span></div>
+      <div class="badge"><b>102 张插画</b><span>8 位人物 · 多结局</span></div>
+      <div class="badge"><b>AI 伙伴联机</b><span>支持 Coopanion 协同</span></div>
     </div>
   </div>
 
-  <!-- 三卡 -->
+  <!-- 三大核心玩法 -->
   <section id="features">
     <div class="wrap">
       <div class="sec-head rise">
-        <div class="kicker">Features</div>
-        <h2>学 Python，不用先学会忍受教程</h2>
-        <p>把语言基础拆成二十一章剧情，每一集都要你真的写出能跑的代码才能过。</p>
+        <div class="kicker">Core Gameplay</div>
+        <h2>学 Python，不用先学会忍受枯燥教程</h2>
+        <p>把语法基础拆进 21 章赛博爽文主线，打完剧情还能潜入 2D 代码废土搜打撤，一边爽玩一边把代码刻进肌肉记忆。</p>
       </div>
+
       <div class="cards">
         <article class="card rise">
           <div class="card__ico">📖</div>
-          <h3>章节闯关</h3>
-          <p>从 print 到 FastAPI，一关一关往上爬。</p>
+          <h3>21 章赛博爽文主线</h3>
+          <p>从 print 一路打到类型注解与类设计，每章都有反转打脸与隐藏暗线。</p>
           <ul>
-            <li>21 章剧情，每章 3 个任务</li>
-            <li>三档难度，得分与提示成本不同</li>
-            <li>前章的语法会在后章反复用到</li>
-            <li>通关解锁结局与人物图鉴</li>
+            <li>全屏 GalGame 演绎、滚轮回看与实时弹幕</li>
+            <li>小白模式自带「？？？」挖空引导与吐槽教学</li>
+            <li>趣味对话分支 + 关键命运抉择解锁多结局</li>
+            <li>通关解锁 102 张插画与 8 位人物图鉴</li>
           </ul>
-          <a class="card__more" href="#shots">看看长什么样 →</a>
+          <a class="card__more" href="#shots">查看游戏实机截图 →</a>
         </article>
 
         <article class="card rise">
           <div class="card__ico">⚡</div>
-          <h3>写错立刻告诉你</h3>
-          <p>不是选择题，是真的跑你的代码。</p>
+          <h3>真代码离线判题</h3>
+          <p>内置 Python 解释器与 Monaco 编辑器，真正运行你写的每一行代码。</p>
           <ul>
-            <li>内置解释器，逐条用例比对</li>
-            <li>报错翻成人话，指出第几行</li>
-            <li>死循环与超时会被自动打断</li>
-            <li>每道题都有看不见的隐藏用例</li>
+            <li>支持小白挖空、上手填空、老手无提示三档</li>
+            <li>报错翻译成直白中文，精准指出错在第几行</li>
+            <li>隐藏测试用例校验 + 死循环超时自动熔断</li>
+            <li>配套全文语法速查表与番外 DLC 挑战</li>
           </ul>
-          <a class="card__more" href="#shots">看看长什么样 →</a>
+          <a class="card__more" href="#shots">查看判题界面 →</a>
         </article>
 
         <article class="card rise">
-          <div class="card__ico">🔌</div>
-          <h3>不联网也能玩</h3>
-          <p>判题、存档、图鉴，全部在你自己的电脑里。</p>
+          <div class="card__ico">🎯</div>
+          <h3>2D 代码废土搜打撤</h3>
+          <p>在战争迷雾中潜行搜箱、激战精英怪、答题解锁密箱并安全撤离。</p>
           <ul>
-            <li>断网启动，一切正常</li>
-            <li>存档自动写入，坏了能回滚</li>
-            <li>数据不上传，没有账号系统</li>
-            <li>只在你想更新时才联网</li>
+            <li>168×128 废土大地图、6 大属性 7 级工坊与红色专精</li>
+            <li>火箭筒、喷火器、霰弹枪与影码忍者 / 菱形盾兵 / 炮台机枪兵</li>
+            <li>金红物资优先入安全箱，撤退失败装备同步清零</li>
+            <li>独立 AI 智能伙伴入口，支持 Coopanion 协同出战</li>
           </ul>
-          <a class="card__more" href="#shots">看看长什么样 →</a>
+          <a class="card__more" href="#shots">查看废土实机 →</a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 功能网格 -->
+  <!-- 细节打磨 -->
   <section>
     <div class="wrap">
       <div class="sec-head rise">
-        <div class="kicker">Details</div>
-        <h2>干净，只有游戏本身</h2>
-        <p>没有广告位，没有签到，没有诱导分享。</p>
+        <div class="kicker">Crafted Details</div>
+        <h2>纯粹桌面单机，只有游戏本身</h2>
+        <p>没有广告，没有内购，没有强制登录，装完就能离线玩到底。</p>
       </div>
       <div class="feat">
-        <div class="feat__item rise"><b>液态玻璃界面</b><span>半透明面板、同比缩放转场，开合不卡顿。</span></div>
-        <div class="feat__item rise"><b>全文速查表</b><span>输入 for、切片、try 就能查到语法与例子。</span></div>
-        <div class="feat__item rise"><b>人物图鉴</b><span>七位角色的立绘与一句话介绍，点头像放大。</span></div>
-        <div class="feat__item rise"><b>进度与结局</b><span>分数、等阶、已解题目一目了然，六种结局。</span></div>
-        <div class="feat__item rise"><b>深浅双主题</b><span>一键切换黑白界面，字号与模糊都可调。</span></div>
-        <div class="feat__item rise"><b>一键热更新</b><span>点一下，下载完自动安装并重启到新版本。</span></div>
+        <div class="feat__item rise"><b>深色赛博玻璃界面</b><span>统一深色视觉、P3 竖排动效菜单与 60Hz 弹簧转场，丝滑不刺眼。</span></div>
+        <div class="feat__item rise"><b>全文语法速查表</b><span>输入 for、切片、字典或 try，一秒直达语法说明与可运行范例。</span></div>
+        <div class="feat__item rise"><b>神秘渐进图鉴</b><span>收录 8 位人物与防剧透结局 CG，随主线推进逐步拼凑背后谜团。</span></div>
+        <div class="feat__item rise"><b>全离线原子存档</b><span>断网也能正常判题游玩，写盘防损机制保护你的每一次进度。</span></div>
+        <div class="feat__item rise"><b>自定义剧情节奏</b><span>支持运行代码后手动继续或开启 3 秒自动推进，沉浸感拉满。</span></div>
+        <div class="feat__item rise"><b>安全一键更新</b><span>内置 GitHub Releases 更新检查，直连官方安装包自动完成升级。</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 截图 -->
+  <!-- 最新截图 -->
   <section id="shots">
     <div class="wrap">
       <div class="sec-head rise">
-        <div class="kicker">Screenshots</div>
-        <h2>真实的窗口，不是画的概念图</h2>
-        <p>点开可以看大图。</p>
+        <div class="kicker">Latest Screenshots</div>
+        <h2>真实窗口实拍，所见即所得</h2>
+        <p>点击任意截图可放大查看高清原图。</p>
       </div>
       <div class="shots">
+        <figure class="shot shot--hero rise" data-src="assets/cover-main.webp">
+          <img src="assets/cover-main.webp" alt="Python神 主视觉封面" loading="lazy" />
+          <figcaption><b>主视觉大封面</b> · 公元 2333 赛博霓虹时代广场与 1989.12 彩蛋</figcaption>
+        </figure>
         <figure class="shot rise" data-src="assets/shot-story.jpg">
-          <img src="assets/shot-story.jpg" alt="章节对话界面" loading="lazy" />
-          <figcaption>章节对话 · 打字机文本与角色立绘</figcaption>
+          <img src="assets/shot-story.jpg" alt="章节剧情对话界面" loading="lazy" />
+          <figcaption><b>全屏剧情对话</b> · 打字机文本、滚轮回看与角色立绘</figcaption>
         </figure>
-        <figure class="shot rise" data-src="assets/hero.webp">
-          <img src="assets/hero.webp" alt="章节封面" loading="lazy" />
-          <figcaption>章节封面 · 立绘、副标题与知识点标签</figcaption>
+        <figure class="shot rise" data-src="assets/shot-code.jpg">
+          <img src="assets/shot-code.jpg" alt="本地代码判题界面" loading="lazy" />
+          <figcaption><b>本地真代码判题</b> · Monaco 编辑器与逐条用例实时反馈</figcaption>
         </figure>
-        <figure class="shot rise" data-src="assets/shot-cheat.png">
-          <img src="assets/shot-cheat.png" alt="速查表" loading="lazy" />
-          <figcaption>速查表 · 全文搜索语法与示例</figcaption>
+        <figure class="shot rise" data-src="assets/shot-wasteland-lobby.webp">
+          <img src="assets/shot-wasteland-lobby.webp" alt="废土安全屋与仓库界面" loading="lazy" />
+          <figcaption><b>废土安全屋</b> · 拖拽整备、7 级工坊专精与安全箱仓库</figcaption>
+        </figure>
+        <figure class="shot rise" data-src="assets/shot-wasteland-raid.webp">
+          <img src="assets/shot-wasteland-raid.webp" alt="2D 代码废土搜打撤实机画面" loading="lazy" />
+          <figcaption><b>2D 代码废土实机</b> · 战争迷雾潜行、精英战与撤离机制</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- 要求 -->
+  <!-- 运行环境与三步开始 -->
   <section>
     <div class="wrap">
       <div class="req">
@@ -493,18 +611,18 @@
           <h3>运行环境</h3>
           <ul class="kv">
             <li><span>操作系统</span><b>Windows 10 / 11（64 位）</b></li>
-            <li><span>内存</span><b>4 GB 以上</b></li>
-            <li><span>磁盘</span><b>约 400 MB</b></li>
-            <li><span>Python</span><b>不需要预装，启动自动检测</b></li>
-            <li><span>网络</span><b>仅首次下载与更新时需要</b></li>
+            <li><span>内存</span><b>4 GB 及以上</b></li>
+            <li><span>磁盘空间</span><b>约 500 MB</b></li>
+            <li><span>Python 环境</span><b>已内置，无需手动配置</b></li>
+            <li><span>联网需求</span><b>仅首次下载与在线更新时需要</b></li>
           </ul>
         </div>
         <div class="panel rise">
           <h3>三步开始</h3>
           <ol class="steps">
-            <li><b>下载安装包</b><span>点上面的按钮，约 147 MB。</span></li>
-            <li><b>双击运行</b><span>如果弹出「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。</span></li>
-            <li><b>一路下一步</b><span>装完桌面会出现「Python神」，双击即开。</span></li>
+            <li><b>下载安装包</b><span>点击页面顶部按钮下载 <code>PythonShen_5.8.0_setup.exe</code>（约 175 MB），也可在 Releases 获取免安装便携版。</span></li>
+            <li><b>双击运行</b><span>若 Windows SmartScreen 弹出提示，点击「更多信息 → 仍要运行」即可。</span></li>
+            <li><b>即刻开玩</b><span>安装完成后双击桌面「Python神」，从小白模式或老手模式开启 2333 年的代码冒险。</span></li>
           </ol>
         </div>
       </div>
@@ -518,12 +636,12 @@
         <div class="author__ico"><img src="assets/logo.png" alt="作者头像" /></div>
         <div class="author__txt">
           <b>想再躺会</b>
-          <span>一个人写完的：剧情、判题、界面、打包。B 站同名，有问题直接发邮件。</span>
+          <span>个人独立制作：世界观、21 章剧本、离线判题、2D 废土搜打撤与打包。B 站同名，欢迎反馈与催更。</span>
         </div>
         <div class="author__links">
           <a class="btn btn--ghost btn--sm" href="https://space.bilibili.com/" target="_blank" rel="noopener">B 站 · 想再躺会</a>
           <a class="btn btn--ghost btn--sm" href="mailto:1973795553@qq.com">1973795553@qq.com</a>
-          <a class="btn btn--ghost btn--sm" href="https://github.com/1973795553-art" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn--ghost btn--sm" href="https://github.com/1973795553-art/python-shen" target="_blank" rel="noopener">GitHub 仓库</a>
         </div>
       </div>
     </div>
@@ -536,22 +654,22 @@
     <div class="foot">
       <div class="foot__brand">
         <div class="brand"><img src="assets/logo.png" alt="" width="32" height="32" />Python神</div>
-        <p>全世界连 print() 都不会了，只剩下你还记得那行字怎么写。</p>
+        <p>公元 2333 年，全世界连 print() 都不会了，只剩下你还记得那行字怎么写。</p>
       </div>
       <div>
         <h4>产品</h4>
         <ul>
-          <li><a href="#download">下载</a></li>
-          <li><a href="https://github.com/1973795553-art/python-shen/releases" target="_blank" rel="noopener">更新日志</a></li>
-          <li><a href="#features">特色功能</a></li>
+          <li><a href="#download">下载游戏</a></li>
+          <li><a href="https://github.com/1973795553-art/python-shen/releases" target="_blank" rel="noopener">版本更新日志</a></li>
+          <li><a href="#features">核心玩法</a></li>
         </ul>
       </div>
       <div>
         <h4>资源</h4>
         <ul>
-          <li><a href="https://github.com/1973795553-art/python-shen" target="_blank" rel="noopener">源码仓库</a></li>
-          <li><a href="https://github.com/1973795553-art/python-shen/issues" target="_blank" rel="noopener">反馈问题</a></li>
-          <li><a href="#shots">游戏截图</a></li>
+          <li><a href="https://github.com/1973795553-art/python-shen" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="https://github.com/1973795553-art/python-shen/issues" target="_blank" rel="noopener">提交 Bug / 建议</a></li>
+          <li><a href="#shots">最新截图</a></li>
         </ul>
       </div>
       <div>
@@ -564,13 +682,27 @@
       </div>
     </div>
     <div class="copyright">
-      <span>© <span id="year">2026</span> 想再躺会 · 个人作品，免费游玩</span>
-      <span class="mono" id="footVer">v—</span>
+      <span>© <span id="year">2026</span> 想再躺会 · 个人独立作品，免费游玩</span>
+      <span class="mono" id="footVer">v5.8.0</span>
     </div>
   </div>
 </footer>
 
+<!-- 灯箱 -->
 <div class="lb" id="lb"><img id="lbImg" alt="" /></div>
+
+<!-- 右下角彩蛋：偷懒摸鱼的神秘金发少女 -->
+<aside class="corner-egg" id="cornerEgg" aria-label="网页角落彩蛋">
+  <div class="egg-bubble" id="eggBubble">
+    <b>？？？</b>：「Zzz……怎么还在往下翻呀，上面的蓝色下载按钮点了吗？」
+  </div>
+  <div class="egg-stage" id="eggTrigger" role="button" tabindex="0" title="点我戳一戳">
+    <button class="egg-close" id="eggClose" type="button" title="收起彩蛋" aria-label="收起彩蛋">×</button>
+    <span class="egg-zzz mono">Zzz</span>
+    <img class="egg-avatar" src="assets/easter-fuyao.webp" alt="角落摸鱼的神秘少女" width="108" height="108" />
+    <span class="egg-ledge mono">IDLE // 摸鱼中</span>
+  </div>
+</aside>
 
 <script>
 (function () {
@@ -586,10 +718,9 @@
     if (!Array.isArray(assets)) return null;
     var exes = assets.filter(function (a) { return /\.exe$/i.test(a.name || ''); });
     if (!exes.length) return null;
-    // 优先取文件名里带当前版本号的那个安装包（仓库里会留多版资产）
     if (tag) {
       var t = String(tag).toLowerCase();
-      var hit = exes.filter(function (a) { return String(a.name).toLowerCase().indexOf(t) >= 0; });
+      var hit = exes.filter(function (a) { return String(a.name).toLowerCase().indexOf(t) >= 0 && /_setup\.exe$/i.test(a.name); });
       if (hit.length) return hit[0];
     }
     var setup = exes.filter(function (a) { return /_setup\.exe$/i.test(a.name || ''); });
@@ -604,25 +735,25 @@
 
     var dlBtn = document.getElementById('dlBtn');
     dlBtn.setAttribute('href', dl);
-    dlBtn.setAttribute('target', '_blank');
-    dlBtn.setAttribute('rel', 'noopener');
-    dlBtn.lastChild.textContent = '下载 Windows 版' + (tag ? ' v' + tag : '');
+    var span = dlBtn.querySelector('span');
+    if (span) span.textContent = '下载 Windows 版' + (tag ? ' v' + tag : '');
 
     if (tag) {
-      document.getElementById('verTag').textContent = 'Windows 桌面版 v' + tag;
-      document.getElementById('metaVer').textContent = '当前版本 v' + tag;
+      document.getElementById('navVer').textContent = 'v' + tag;
+      document.getElementById('verTag').textContent = 'Windows 桌面版 · v' + tag;
+      document.getElementById('metaVer').innerHTML = '当前版本 <b>v' + tag + '</b>';
       document.getElementById('footVer').textContent = 'v' + tag;
-      document.title = 'Python神 v' + tag + ' · 全世界连 print() 都不会了';
+      document.title = 'Python神 v' + tag + ' · 公元 2333 年，全世界连 print() 都不会了';
     }
     if (asset && asset.size) {
-      document.getElementById('metaSize').textContent = '安装包 ' + mb(asset.size);
+      document.getElementById('metaSize').innerHTML = '安装包约 <b>' + mb(asset.size) + '</b>';
     }
   }
 
   fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(applyRelease)
-    .catch(function () { /* 离线或接口失败就用静态链接 */ });
+    .catch(function () {});
 
   // 顶栏滚动状态
   var nav = document.getElementById('nav');
@@ -633,7 +764,7 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // 入场
+  // 入场动画
   var items = [].slice.call(document.querySelectorAll('.rise'));
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -641,17 +772,17 @@
         if (!e.isIntersecting) return;
         var el = e.target;
         var i = items.indexOf(el);
-        el.style.transitionDelay = Math.min(i % 6, 5) * 55 + 'ms';
+        el.style.transitionDelay = Math.min(i % 6, 5) * 50 + 'ms';
         el.classList.add('in');
         io.unobserve(el);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // 灯箱
+  // 截图灯箱
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
   [].slice.call(document.querySelectorAll('.shot')).forEach(function (fig) {
@@ -663,6 +794,38 @@
   function closeLb() { lb.classList.remove('on'); lbImg.removeAttribute('src'); }
   lb.addEventListener('click', closeLb);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+
+  // 右下角摸鱼彩蛋互动
+  var eggLines = [
+    '「Zzz……怎么还在往下翻呀，上面的蓝色下载按钮点了吗？」',
+    '「别戳啦别戳啦，我只是路过这个网页角落摸个鱼～」',
+    '「print("Hello, World") 都忘啦？快下游戏去补课！」',
+    '「这个右下角视野真不错，坐着吃冰淇淋看你逛下载页刚刚好。」',
+    '「小声提示：游戏里选小白模式会有超贴心的语音级吐槽教学哦～」',
+    '「嘘——再戳我也不会剧透后面剧情的，自己去通关吧！」'
+  ];
+  var eggIdx = 0;
+  var eggWrap = document.getElementById('cornerEgg');
+  var eggBubble = document.getElementById('eggBubble');
+  var eggTrigger = document.getElementById('eggTrigger');
+  var eggClose = document.getElementById('eggClose');
+
+  function pokeEgg() {
+    eggIdx = (eggIdx + 1) % eggLines.length;
+    eggBubble.innerHTML = '<b>？？？</b>：' + eggLines[eggIdx];
+    eggWrap.classList.add('is-open');
+  }
+  eggTrigger.addEventListener('click', function (e) {
+    if (e.target === eggClose) return;
+    pokeEgg();
+  });
+  eggTrigger.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pokeEgg(); }
+  });
+  eggClose.addEventListener('click', function (e) {
+    e.stopPropagation();
+    eggWrap.classList.add('is-hidden');
+  });
 })();
 </script>
 </body>
